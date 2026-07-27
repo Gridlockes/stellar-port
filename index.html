@@ -30,7 +30,13 @@
   .mark{font-family:var(--mono); font-size:12px; letter-spacing:.5em; text-transform:uppercase;
     color:var(--amber); padding-left:.5em}
   .landing h1{margin:14px 0 0; font-size:clamp(40px,9vw,88px); font-weight:800;
-    letter-spacing:.04em; line-height:1; text-shadow:0 2px 40px rgba(5,7,15,.6)}
+    letter-spacing:.04em; line-height:1; color:#f4f7ff;
+    text-shadow:
+      0 1px 0 #cfd6ef, 0 2px 0 #9aa6d6, 0 3px 0 #6c78b8, 0 4px 0 #4c5596,
+      0 5px 0 #363d78, 0 6px 0 #262c5e, 0 10px 18px rgba(0,0,0,.6),
+      0 0 42px rgba(127,150,255,.28);
+    animation:hfloat 6.5s ease-in-out infinite}
+  @keyframes hfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
   .landing h1 span{color:var(--muted); font-weight:300}
   .tag{margin:18px 0 36px; max-width:46ch; color:var(--muted);
     font-size:clamp(13px,2.4vw,16px); line-height:1.65}
