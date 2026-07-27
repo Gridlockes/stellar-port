@@ -3984,9 +3984,6 @@ else
     .grid,.form-grid{grid-template-columns:1fr}
     #home .phead{font-size:38px}
   }
-  @media (prefers-reduced-motion:reduce){
-    *{animation-duration:.001ms !important; animation-iteration-count:1 !important}
-  }
 </style>
 </head>
 <body>
@@ -4457,7 +4454,8 @@ setInterval(()=>{
 let renderer, scene, camera, ship, drone, stars, clock, rotors=[];
 let mixer=null, mixerClock=null;
 let starGeo=null, starBase=null, starPhase=null, starSpeed=null;
-let reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let reduce = false;  // animate unconditionally. To honor OS "Reduce Motion" again, set:
+                     // let reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function makeShip(){
   const g = new THREE.Group();
