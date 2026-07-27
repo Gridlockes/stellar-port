@@ -54,8 +54,6 @@
   /* graceful fallback if WebGL is unavailable */
   body.no-webgl{background:radial-gradient(1000px 720px at 50% 18%, #12204d, #05070f)}
   .no-webgl #fx{display:none}
-
-  @media (prefers-reduced-motion:reduce){ .landing,#veil{transition:none} }
 </style>
 </head>
 <body>
@@ -288,7 +286,7 @@ void main(){ vec4 c; mainImage(c, vUv * iResolution.xy); gl_FragColor = c; }
   }
   window.addEventListener("resize", resize);
 
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduce = false;  // animate unconditionally (was: matchMedia("(prefers-reduced-motion: reduce)").matches)
   let mx=0, my=0, tx=0, ty=0, last=0;
   if(CONFIG.mouseInteraction){
     window.addEventListener("pointermove", e=>{
